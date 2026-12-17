@@ -1,17 +1,43 @@
 # Dress2Prod Live Dashboard
 
-Snapshot of the deployed Dress 2 live production dashboard, extracted from the `app.gz` asset served by the active Dress2Prod deployment.
+Development-ready repository scaffold built around the deployed Dress 2 dashboard snapshot.
 
-## Contents
+## Project contents
 
-- `index.html` — self-contained deployed dashboard HTML, including its inline CSS and JavaScript.
+- `index.html` — deployed dashboard snapshot, including its inline CSS and JavaScript.
+- `package.json` — npm scripts and Vite development dependency.
+- `vite.config.js` — Vite configuration.
+- `vercel.json` — Vercel build and output configuration.
+- `.gitignore` — ignores generated and local-only files.
 
-## Important scope note
+## Run locally
 
-This repository contains a deployment snapshot, not the original modular development project. The captured deployment asset did not include a source tree, package manifest, or separate component files. The dashboard loads Supabase JS v2 from jsDelivr and connects to the configured Supabase backend at runtime.
+Requires Node.js 18 or newer.
 
-This upload does not change the live Vercel deployment or the Supabase database.
+```bash
+npm install
+npm run dev
+```
 
-## Local use
+Open the local URL printed by Vite.
 
-Open `index.html` in a browser. Runtime access to the configured Supabase project and its authentication/data policies is required for live functionality.
+Create a production build:
+
+```bash
+npm run build
+npm run preview
+```
+
+The generated static site is written to `dist/`.
+
+## Deploy as a staging website
+
+Import this repository into a separate Vercel project and use the default settings from `vercel.json`. Do not connect this repository to the existing production Vercel project if the intention is to keep production isolated.
+
+## Important: source and database scope
+
+This is a runnable Vite scaffold around the captured deployment HTML. It is **not** a recovery of the original modular source project: the captured deployment asset did not contain the original component tree, source modules, or original dependency manifest. The dashboard logic and styles remain inside `index.html`.
+
+The current HTML contains the Supabase project URL and publishable key directly in its JavaScript. Consequently, a new Vercel deployment will still connect to that configured Supabase project unless the application is deliberately changed to use a separate staging backend. Do not use this staging deployment for test writes while it points at production data.
+
+This repository setup does not change the live production deployment or Supabase database.
