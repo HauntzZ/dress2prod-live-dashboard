@@ -160,7 +160,7 @@
       status.textContent = "Import successful: " + fmt(payload.length) + " records · " + dates[0] + " to " + dates[dates.length - 1] + " · " + fmt(parsed.reportedCount) + " actual entries. Existing values are preserved when the new workbook cell is blank.";
     }).catch(function (error) {
       console.error("Sewing Performance import failed:", error);
-      status.textContent = "Import failed. No partial success should be assumed. " + (error && error.message ? error.message : String(error));
+      status.textContent = "Import stopped. If saving had already started, earlier batches may have been saved; verify Data Status before retrying. " + (error && error.message ? error.message : String(error));
     }).finally(function () {
       button.disabled = false;
     });
@@ -168,9 +168,16 @@
 
   async function load() {
     try {
-      var result = await db.from("sewing_performance_daily").select("*").order("production_date", { ascending: true }).order("line_code", { ascending: true });
-      if (result.error) throw result.error;
-      var next = result.data || [];
+      var next = [];
+      var from = 0;
+      while (true) {
+        var result = await db.from("sewing_performance_daily").select("*").order("production_date", { ascending: true }).order("line_code", { ascending: true }).range(from, from + 999);
+        if (result.error) throw result.error;
+        var page = result.data || [];
+        next = next.concat(page);
+        if (page.length < 1000) break;
+        from += 1000;
+      }
       var changed = signatureOf(next) !== signatureOf(rows);
       rows = next;
       lastError = "";
