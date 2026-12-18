@@ -4,6 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DRESS 2 | Live Production Control Center</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="/sewing-performance.js"></script>
 <style>
 :root{--navy:#183653;--blue:#24558b;--blue2:#6d9bc7;--ink:#294761;--muted:#718aa2;--bg:#edf4fb;--panel:#f9fcff;--line:#d5e3ef;--green:#239875;--red:#c96e76;--amber:#c58c3e}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--navy);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}.shell{max-width:1600px;margin:auto;padding:26px 30px 34px}.top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:22px}.brand{display:flex;gap:13px;align-items:center}.mark{width:10px;height:42px;border-radius:7px;background:linear-gradient(180deg,#78a9d4,#24558b)}.eyebrow{font-size:10px;letter-spacing:2px;font-weight:800;color:#54718d}.brand h1{font-size:30px;letter-spacing:1.5px;margin:2px 0 0;font-weight:800}.sub{font-size:11px;color:var(--muted);letter-spacing:1.4px;margin-top:3px}.clock{text-align:right}.live{font-size:10px;letter-spacing:1.5px;color:var(--green);font-weight:800}.clock strong{display:block;font-size:24px;letter-spacing:1px}.clock small{font-size:10px;color:var(--muted);letter-spacing:1px}.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:24px}.kpi{padding:17px 19px;border-radius:13px;background:#dceaf7;min-height:100px;position:relative;overflow:hidden}.kpi:after{content:"";position:absolute;width:70px;height:70px;border:1px solid #c5d9eb;border-radius:50%;right:-20px;bottom:-30px}.kpi .label{font-size:10px;letter-spacing:1.2px;font-weight:800;color:#54718d}.kpi strong{display:block;font-size:30px;line-height:1.3;margin-top:7px;letter-spacing:-.7px}.kpi small{font-size:10px;color:#66829e}.kpi.primary{background:var(--blue);color:white}.kpi.primary .label,.kpi.primary small{color:#d6e7f7}.section-head{display:flex;justify-content:space-between;align-items:end;margin:8px 0 13px}.section-head h2{font-size:18px;margin:0;letter-spacing:-.3px}.section-head p{font-size:11px;color:var(--muted);margin:4px 0 0}.tag{background:#d9e9f7;color:var(--blue);font-size:10px;font-weight:800;padding:7px 10px;border-radius:30px;letter-spacing:.8px}.lines{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.line-card{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:13px 14px;min-width:0}.line-top{display:flex;justify-content:space-between;align-items:center}.line-name{font-size:14px;font-weight:850;letter-spacing:.2px}.buyer{font-size:9px;color:var(--muted);font-weight:800;letter-spacing:1px}.style{font-size:10px;color:#52718d;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.line-nums{display:flex;justify-content:space-between;align-items:baseline;margin:9px 0 7px}.line-nums strong{font-size:25px;letter-spacing:-.5px}.line-nums span{font-size:10px;color:var(--muted)}.track{height:6px;border-radius:9px;background:#e4edf5;overflow:hidden}.fill{height:100%;border-radius:9px}.pct{text-align:right;font-size:10px;color:var(--muted);margin-top:5px}.lower{display:grid;grid-template-columns:1.25fr .75fr;gap:12px;margin-top:20px}.panel{background:#dceaf7;border-radius:13px;padding:17px 19px}.panel h3{font-size:14px;margin:0 0 4px}.panel .hint{font-size:10px;color:#66829e;margin-bottom:13px}.hour-row{display:grid;grid-template-columns:52px 1fr 1fr 48px;gap:10px;align-items:center;margin:10px 0;font-size:11px}.hour-track{height:8px;background:#c8dced;border-radius:9px;overflow:hidden}.hour-fill{height:100%;background:#5688b8;border-radius:9px}.hour-fill.actual{background:#24558b}.hour-val{text-align:right;font-weight:750}.alerts{display:grid;gap:9px}.alert{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#38536d}.pill{border-radius:20px;padding:4px 8px;font-size:10px;font-weight:800}.bad{background:#f8e2e3;color:#a94f59}.warn{background:#f8eddb;color:#a7762f}.good{background:#dcefe8;color:#19785d}.foot{display:flex;justify-content:space-between;margin-top:18px;color:#8097ad;font-size:9px;letter-spacing:1px}.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}.login{width:min(420px,100%);background:#f9fcff;border:1px solid var(--line);border-radius:18px;padding:30px;box-shadow:0 20px 60px #244b6d12}.login h2{margin:0 0 6px;font-size:24px}.login p{margin:0 0 22px;color:var(--muted);font-size:12px}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:11px;color:#54718d;font-weight:750}.field input,.field select{border:1px solid #cbdce9;background:white;border-radius:8px;padding:11px;color:var(--navy);outline:none}.btn{border:0;background:var(--blue);color:white;border-radius:8px;padding:11px 16px;font-weight:750;cursor:pointer}.btn.secondary{background:#dceaf7;color:var(--blue)}.error{font-size:11px;color:#b54e59;min-height:18px;margin-top:8px}.input-shell{max-width:1500px;margin:auto;padding:24px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0}.toolbar .left{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.toolbar input,.toolbar select{border:1px solid var(--line);border-radius:8px;padding:9px;background:white;color:var(--navy)}.table-wrap{overflow:auto;background:white;border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;width:100%;min-width:1150px}th{background:#e1edf7;color:#54718d;text-align:left;font-size:10px;letter-spacing:.7px;padding:12px 10px}td{padding:8px 10px;border-top:1px solid #e8eff5;font-size:12px}td input{width:100%;min-width:72px;border:1px solid #d6e3ed;border-radius:6px;padding:8px;color:var(--navy);background:#fbfdff}td .line-label{font-weight:800;color:var(--blue);white-space:nowrap}.savebar{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin:16px 0}.status{font-size:11px;color:var(--muted)}.hidden{display:none!important}.tv .shell{max-width:1900px;padding:24px 30px}.tv .brand h1{font-size:34px}.tv .kpi strong{font-size:36px}.tv .line-card{padding:15px 16px}.tv .line-nums strong{font-size:29px}.tv .lines{gap:11px}.tv .lower{margin-top:22px}
@@ -97,6 +99,98 @@ html,body{background:#080d18;color:#f1f5fb}
 .error,.alert{color:#ff8ca4;background:#482432;border-color:#744052}.toolbar{background:#111a2b;color:#e8edf7;border-color:#293951}.toolbar .left{color:#e8edf7}
 .table-wrap{background:#111a2b;border-color:#293951}.savebar{background:#111a2b;color:#e8edf7;border-color:#293951}.status{color:#a3b3c8}.pill{border-color:#34445d}
 
+
+/* Sewing Performance TV and workbook import */
+.tv-view-nav{display:flex;gap:9px;margin:0 0 18px;padding:0 0 13px;border-bottom:1px solid #d8e7f2}
+.tv-nav-btn{border:1px solid #cbddec;background:#f8fbfe;color:#6485a2;border-radius:9px;padding:10px 16px;font-size:10px;font-weight:850;letter-spacing:.9px;cursor:pointer}
+.tv-nav-btn.active{background:#5d98c6;color:#fff;border-color:#5d98c6;box-shadow:0 3px 10px #5d98c622}
+.sp-tv-view{display:grid;gap:15px;animation:card-enter .35s ease}
+.sp-heading{display:flex;justify-content:space-between;align-items:center;gap:15px}
+.sp-eyebrow{font-size:9px;font-weight:900;letter-spacing:1.4px;color:#7da2bf}
+.sp-heading h2{font-size:24px;margin:4px 0;color:#385d7c;letter-spacing:.3px}
+.sp-heading p{font-size:10px;color:#7893a9;margin:0;letter-spacing:.6px}
+.sp-live-tag{font-size:9px;font-weight:850;letter-spacing:.8px;color:#21876d;background:#e0f2eb;border:1px solid #cce8db;border-radius:20px;padding:7px 10px;white-space:nowrap}
+.sp-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.sp-kpi{background:#f9fcff;border:1px solid #d5e5f1;border-radius:12px;padding:14px 16px;min-width:0;box-shadow:0 2px 8px rgba(74,120,157,.04)}
+.sp-kpi small{display:block;color:#7893a9;font-size:9px;font-weight:850;letter-spacing:.8px}
+.sp-kpi b{display:block;font-size:26px;color:#385d7c;margin:7px 0 3px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sp-kpi em{display:block;font-size:8px;color:#91a6b8;font-style:normal;letter-spacing:.4px}
+.sp-daily-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sp-kpi-daily{background:#e8f2fa}
+.sp-kpi-daily b{font-size:21px}
+.sp-kpi-daily b i{font-size:13px;color:#7893a9;font-style:normal;font-weight:600}
+.sp-visual-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:13px}
+.sp-panel{background:#f9fcff;border:1px solid #d5e5f1;border-radius:13px;padding:15px 17px;min-width:0;box-shadow:0 3px 12px rgba(74,120,157,.035)}
+.sp-panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.sp-panel-head h3{margin:0;color:#385d7c;font-size:13px;letter-spacing:.2px}
+.sp-panel-head p{margin:4px 0 0;color:#91a6b8;font-size:8px;letter-spacing:.7px}
+.sp-legend{display:flex;gap:12px;align-items:center;font-size:8px;color:#7893a9;font-weight:800}
+.sp-legend span{display:flex;align-items:center;gap:5px}
+.sp-legend i{width:9px;height:9px;border-radius:3px;display:inline-block}
+.sp-legend-plan{background:#a9c4da}
+.sp-legend-actual{background:#5d98c6}
+.sp-bars{display:grid;gap:6px}
+.sp-bar-row{display:grid;grid-template-columns:35px minmax(90px,1fr) 48px 90px;gap:8px;align-items:center;min-height:21px}
+.sp-bar-row>b,.sp-chief-row b{font-size:9px;color:#547895}
+.sp-dual-track{height:9px;background:#e7eff5;border-radius:10px;position:relative;overflow:hidden}
+.sp-plan-bar,.sp-actual-bar{position:absolute;left:0;top:0;height:100%;border-radius:10px}
+.sp-plan-bar{background:#a9c4da;opacity:.9}
+.sp-actual-bar{background:#5d98c6;opacity:.95}
+.sp-bar-row>strong{font-size:9px;text-align:right;font-variant-numeric:tabular-nums}
+.sp-bar-row>small{font-size:8px;text-align:right;color:#7893a9;white-space:nowrap}
+.sp-chief-bars{display:grid;gap:14px;padding:4px 0}
+.sp-chief-row{display:grid;grid-template-columns:105px minmax(80px,1fr) 43px;gap:9px;align-items:center}
+.sp-chief-row>div:first-child{display:grid;gap:3px}
+.sp-chief-row small{font-size:8px;color:#91a6b8}
+.sp-chief-row>strong{font-size:9px;text-align:right;color:#547895}
+.sp-panel-note{font-size:8px;color:#91a6b8;margin-top:10px}
+.sp-day-chart{display:flex;align-items:flex-end;gap:8px;height:150px;padding:5px 3px 0;border-bottom:1px solid #e3edf4}
+.sp-day-col{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px}
+.sp-day-bars{height:112px;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:3px}
+.sp-day-plan,.sp-day-actual{width:35%;max-width:15px;min-height:2px;border-radius:4px 4px 0 0}
+.sp-day-plan{background:#a9c4da}
+.sp-day-actual{background:#5d98c6}
+.sp-day-col>b{font-size:8px;color:#547895}
+.sp-day-col>small{font-size:7px;color:#91a6b8;white-space:nowrap}
+.sp-day-legend{justify-content:flex-end;margin-top:8px}
+.sp-focus-list{display:grid;gap:0}
+.sp-focus-row{display:grid;grid-template-columns:70px 45px 1fr;gap:8px;align-items:start;padding:9px 0;border-bottom:1px solid #e8f0f6}
+.sp-focus-row>b{font-size:9px;color:#547895}
+.sp-focus-row>strong{font-size:10px;color:#c96e76}
+.sp-focus-row>small{font-size:8px;line-height:1.4;color:#7893a9}
+.sp-clear{padding:15px 0;color:#239875;font-size:10px;font-weight:750}
+.sp-table-panel{margin-top:0}
+.sp-table-wrap{overflow:auto}
+.sp-table{border-collapse:collapse;width:100%;min-width:850px}
+.sp-table th{background:#e4f0f9;color:#6485a2;font-size:8px;letter-spacing:.6px;padding:9px 8px;text-align:right}
+.sp-table th:first-child,.sp-table th:nth-child(2),.sp-table td:first-child,.sp-table td:nth-child(2){text-align:left}
+.sp-table td{padding:8px;border-top:1px solid #e8f0f6;font-size:9px;text-align:right;color:#547895;font-variant-numeric:tabular-nums}
+.sp-table td b{color:#385d7c}
+.sp-empty{min-height:300px;display:grid;align-content:center;justify-items:center;text-align:center;background:#f8fbfe;border:1px dashed #cbddec;border-radius:15px;padding:35px}
+.sp-empty-mark{width:55px;height:55px;display:grid;place-items:center;border-radius:16px;background:#e3eff8;color:#5d98c6;font-weight:900;font-size:18px}
+.sp-empty h2{color:#385d7c;font-size:22px;margin:15px 0 4px}
+.sp-empty p{color:#6485a2;font-size:12px;margin:0 0 8px}
+.sp-empty small{color:#91a6b8;font-size:10px;max-width:460px;line-height:1.5}
+.sp-upload-card{background:#f9fcff;border:1px solid #d5e5f1;border-radius:14px;padding:22px;margin:15px 0;box-shadow:0 3px 12px rgba(74,120,157,.04)}
+.sp-upload-card h2{margin:6px 0;color:#385d7c;font-size:21px}
+.sp-upload-card>p{font-size:11px;color:#7893a9;margin:0 0 18px}
+.sp-upload-drop{border:1.5px dashed #b8d0e2;background:#f1f7fc;border-radius:11px;padding:20px;display:grid;gap:9px}
+.sp-upload-drop label{font-size:10px;color:#547895;font-weight:850;letter-spacing:.7px}
+.sp-upload-drop input{max-width:100%;color:#547895;font-size:11px}
+.sp-upload-drop small{font-size:10px;color:#7893a9}
+.sp-import-rules{margin-top:15px;padding:13px 15px;background:#e8f2fa;border-radius:9px;display:grid;gap:5px}
+.sp-import-rules b{font-size:10px;color:#547895}
+.sp-import-rules span{font-size:10px;color:#385d7c;font-weight:750}
+.sp-import-rules p{font-size:9px;color:#7893a9;margin:2px 0 0}
+.sp-upload-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:17px;flex-wrap:wrap}
+.sp-upload-history{margin-top:10px}
+.sp-status-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.sp-status-grid>div{background:#e8f2fa;border-radius:9px;padding:12px}
+.sp-status-grid small{display:block;font-size:8px;color:#7893a9;font-weight:850}
+.sp-status-grid b{display:block;font-size:14px;color:#385d7c;margin-top:5px}
+@media(max-width:1050px){.sp-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.sp-visual-grid{grid-template-columns:1fr}.sp-bar-row{grid-template-columns:35px minmax(90px,1fr) 48px 90px}}
+@media(max-width:650px){.tv-view-nav{flex-wrap:wrap}.sp-heading{align-items:flex-start;flex-direction:column}.sp-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.sp-daily-kpis{grid-template-columns:1fr}.sp-kpi b{font-size:22px}.sp-status-grid{grid-template-columns:1fr}.sp-focus-row{grid-template-columns:65px 42px 1fr}}
+
 </style>
 </head>
 <body>
@@ -143,18 +237,20 @@ app.innerHTML=`<main class="shell"><header class="top"><div class="brand"><div c
 <section class="variance-panel"><div class="variance-head"><div><h2>Hourly Production Variance by Line</h2><p>Night shift uses a fixed daily summary · Morning shift tracks the current hour</p></div><span class="tag">LIVE · PCS</span></div><div style="overflow-x:auto"><table class="variance-table"><thead><tr><th>LINE</th><th>SHIFT</th><th>PLAN</th><th>ACTUAL</th><th>VARIANCE</th></tr></thead><tbody>${stats.filter(x=>x.t>0).map(x=>`<tr><td><b>${esc(x.code)}</b></td><td>${x.night?'NIGHT SUMMARY':'MORNING · HOUR '+x.bucket}</td><td>${fmt(Math.round(x.night?x.t:x.hourlyPlan))}</td><td>${fmt(Math.round(x.night?x.a:x.hourlyActual))}</td><td class="${x.variance>0?'positive':x.variance<0?'negative':''}">${x.variance>0?'+':''}${fmt(Math.round(x.variance))}</td></tr>`).join('')||'<tr><td colspan="5">No production plan entered.</td></tr>'}</tbody><tfoot><tr class="variance-total"><td colspan="4">DRESS 2 · CUMULATIVE VARIANCE</td><td>${varianceHour>0?'+':''}${fmt(Math.round(varianceHour))}</td></tr></tfoot></table></div></section>
 <section class="lower"><div class="panel performance-panel"><div class="chart-heading"><div><h3>Line Performance Ranking</h3><div class="hint">ACHIEVEMENT VS DAILY PLAN · RANKED LOWEST TO HIGHEST</div></div><div class="chart-legend"><span><i class="legend-dot"></i>Actual output</span><span><i class="legend-line"></i>100% target</span></div></div><div class="perf-axis"><span>LINE</span><div><span>0%</span><span>50%</span><span>100% TARGET</span></div><span>ACH.</span><span>PCS ACTUAL / PLAN</span></div><div class="performance-rows">${chartRows}</div></div><aside class="panel focus-panel"><h3>Priority Follow-up</h3><div class="hint">LOWEST ACHIEVEMENT · BELOW 70%</div><div class="focus-list">${focus}</div><div class="focus-note">Focus on output recovery, bottleneck operation and manpower balance.</div></aside></section>
 <footer class="foot"><span>DRESS 2 · IE SEWING</span><span>REALTIME DATA SYNCHRONIZATION</span></footer></main>`;
-updateClock();if(window.clockTimer)clearInterval(window.clockTimer);window.clockTimer=setInterval(updateClock,1000)}
+updateClock();if(window.clockTimer)clearInterval(window.clockTimer);window.clockTimer=setInterval(updateClock,1000);window.sewingPerformance?.mountTV()}
 
 function updateClock(){const el=document.getElementById('clock');if(el)el.textContent=new Date().toLocaleTimeString('en-GB')}
 function inputView(){if(!['admin','ie'].includes(role)){loginView();return}
  document.body.className='';const map=entryMap();
  const rows=lines.map((l,i)=>{const e=map[l.id]||{},prev=previousEntries.find(x=>x.production_line_id===l.id)||{},prevStyle=prev.style_code||'',shownActual=e.cumulative_actual!=null?Number(e.cumulative_actual):actual(e);
  return '<tr data-line="'+esc(l.id)+'"><td><span class="line-label">'+esc(l.line_code||lineFallback[i])+'</span></td><td><label style="display:flex;align-items:center;gap:5px;white-space:nowrap"><input type="checkbox" data-k="show_on_tv" style="width:auto;min-width:0" '+(l.show_on_tv!==false?'checked':'')+'> TV</label></td><td><input data-k="buyer" value="'+esc(e.buyer||'')+'" placeholder="Buyer"></td><td><input data-k="style_code" value="'+esc(e.style_code||'')+'" placeholder="Style code"><label style="display:flex;align-items:center;gap:5px;margin-top:5px;font-size:10px;color:#66829e;white-space:nowrap"><input type="checkbox" data-copy-style data-prev-style="'+esc(prevStyle)+'" style="width:auto;min-width:0" '+(prevStyle?'':'disabled')+'> Use last saved style</label></td><td><input data-k="target_quantity" type="number" min="0" value="'+Number(e.target_quantity||0)+'"></td><td><input data-k="working_minutes" type="number" min="0" value="'+Number(e.working_minutes||0)+'"></td><td><input data-k="start_time" type="time" value="'+esc((e.start_time||'08:00').slice(0,5))+'"></td><td><label style="display:flex;align-items:center;gap:5px;white-space:nowrap;font-size:11px"><input data-k="night_shift" type="checkbox" style="width:auto;min-width:0" '+(e.id?(e.night_shift?'checked':''):((Number((e.start_time||'08:00').slice(0,2))>=18||Number((e.start_time||'08:00').slice(0,2))<5)?'checked':''))+'> Night Shift</label></td><td><input data-k="cumulative_actual" type="number" min="0" value="'+shownActual+'" placeholder="0"></td><td class="dayactual">'+fmt(shownActual)+'</td></tr>';}).join('');
- app.innerHTML='<main class="input-shell"><header class="top"><div class="brand"><div class="mark"></div><div><div class="eyebrow">BUSANA APPAREL GROUP</div><h1>DRESS 2</h1><div class="sub">IE PRODUCTION INPUT</div></div></div><div style="text-align:right"><div class="live">SIGNED IN · '+esc(role.toUpperCase())+'</div><button class="btn secondary" id="logout" style="margin-top:8px">Sign out</button></div></header><div class="toolbar"><div class="left"><label style="font-size:11px;font-weight:800;color:#54718d">PRODUCTION DATE</label><input type="date" id="prodDate" value="'+chosenDate+'"></div><span class="tag">'+lines.length+' LINES · DAILY PLAN & CUMULATIVE ACTUAL</span></div><div class="table-wrap"><table><thead><tr><th>LINE</th><th>SHOW ON TV</th><th>BUYER</th><th>STYLE</th><th>DAILY PLAN</th><th>WORKING MIN</th><th>START TIME</th><th>NIGHT SHIFT</th><th>CUMULATIVE ACTUAL (PCS)</th><th>DAY ACTUAL</th></tr></thead><tbody>'+rows+'</tbody></table></div><div class="savebar"><span class="status" id="saveStatus">Prepare tomorrow’s plan or update the latest cumulative actual, then save.</span><button class="btn" id="saveAll">SAVE ALL LINES</button></div></main>';
+ app.innerHTML='<main class="input-shell"><header class="top"><div class="brand"><div class="mark"></div><div><div class="eyebrow">BUSANA APPAREL GROUP</div><h1>DRESS 2</h1><div class="sub">IE PRODUCTION INPUT</div></div></div><div style="text-align:right"><div class="live">SIGNED IN · '+esc(role.toUpperCase())+'</div><button class="btn secondary" id="logout" style="margin-top:8px">Sign out</button></div></header><div class="toolbar"><div class="left"><button class="btn" id="openProdInput">LIVE PRODUCTION INPUT</button><button class="btn secondary" id="openSewingUpload">SEWING PERFORMANCE</button><label style="font-size:11px;font-weight:800;color:#54718d">PRODUCTION DATE</label><input type="date" id="prodDate" value="'+chosenDate+'"></div><span class="tag">'+lines.length+' LINES · DAILY PLAN & CUMULATIVE ACTUAL</span></div><div class="table-wrap"><table><thead><tr><th>LINE</th><th>SHOW ON TV</th><th>BUYER</th><th>STYLE</th><th>DAILY PLAN</th><th>WORKING MIN</th><th>START TIME</th><th>NIGHT SHIFT</th><th>CUMULATIVE ACTUAL (PCS)</th><th>DAY ACTUAL</th></tr></thead><tbody>'+rows+'</tbody></table></div><div class="savebar"><span class="status" id="saveStatus">Prepare tomorrow’s plan or update the latest cumulative actual, then save.</span><button class="btn" id="saveAll">SAVE ALL LINES</button></div></main>';
  document.getElementById('logout').onclick=async()=>{await db.auth.signOut();session=null;loginView()};
  document.getElementById('prodDate').onchange=e=>{chosenDate=e.target.value;loadData().then(inputView)};
  document.querySelectorAll('[data-copy-style]').forEach(cb=>cb.onchange=()=>{if(cb.checked)cb.closest('td').querySelector('[data-k="style_code"]').value=cb.dataset.prevStyle||''});
  document.getElementById('saveAll').onclick=saveAll;
+ document.getElementById('openProdInput').onclick=()=>inputView();
+ document.getElementById('openSewingUpload').onclick=()=>window.sewingPerformance.renderInput();
  document.querySelectorAll('tr[data-line]').forEach(tr=>{const st=tr.querySelector('[data-k="start_time"]'),ns=tr.querySelector('[data-k="night_shift"]');st.onchange=()=>{const h=Number((st.value||'08:00').slice(0,2));ns.checked=h>=18||h<5}});
  document.querySelectorAll('[data-k="show_on_tv"]').forEach(cb=>cb.onchange=async()=>{const tr=cb.closest('tr'),id=tr.dataset.line,previous=!cb.checked,status=document.getElementById('saveStatus');cb.disabled=true;const {error}=await db.from('production_lines').update({show_on_tv:cb.checked,updated_at:new Date().toISOString()}).eq('id',id);cb.disabled=false;if(error){cb.checked=previous;console.error(error);status.textContent='TV visibility update failed: '+error.message;return}const line=lines.find(x=>x.id===id);if(line)line.show_on_tv=cb.checked;status.textContent=(cb.checked?'Line will appear on TV. ':'Line hidden from TV. ')+(line?.line_code||'Line')+' · saved.'});
 }
@@ -183,11 +279,11 @@ async function saveAll(){
  }catch(e){console.error('Save All failed:',e);status.textContent='Save failed: '+(e?.message||String(e));}
  finally{btn.disabled=false;}
 }
-async function init(){const params=new URLSearchParams(location.search);const tv=params.get('mode')==='tv';if(tv){await loadData();renderTV();subscribe();startTVAutoRefresh();return}chosenDate=tomorrow();const {data}=await db.auth.getSession();if(data.session){session=data.session;role=session.user.app_metadata?.role||'viewer';if(['admin','ie'].includes(role)){await loadData();inputView();subscribe();return}}loginView()}
+async function init(){const params=new URLSearchParams(location.search);const tv=params.get('mode')==='tv';if(tv){await loadData();await window.sewingPerformance.load();renderTV();subscribe();startTVAutoRefresh();return}chosenDate=tomorrow();const {data}=await db.auth.getSession();if(data.session){session=data.session;role=session.user.app_metadata?.role||'viewer';if(['admin','ie'].includes(role)){await loadData();inputView();subscribe();return}}loginView()}
 
 // TV safety-net refresh: Realtime delivers instant updates; polling recovers if
 // a browser/network session misses a Realtime event. No full-page reload.
-function tvSignature(){return JSON.stringify([lines,entries])}
+function tvSignature(){return JSON.stringify([lines,entries,window.sewingPerformance.signature()])}
 function startTVAutoRefresh(){
  if(tvRefreshTimer)clearInterval(tvRefreshTimer);
  tvDataSignature=tvSignature();
@@ -196,14 +292,16 @@ function startTVAutoRefresh(){
   tvRefreshBusy=true;
   try{
    const ok=await loadData();
+   await window.sewingPerformance.load();
    if(ok){const next=tvSignature();if(next!==tvDataSignature){tvDataSignature=next;renderTV()}}
+   else window.sewingPerformance.refreshTV();
   }catch(e){console.error('TV auto-refresh failed:',e)}
   finally{tvRefreshBusy=false}
  };
  tvRefreshTimer=setInterval(refresh,4000);
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refresh()});
 }
-function subscribe(){if(channel)db.removeChannel(channel);channel=db.channel('dress2-live-tv').on('postgres_changes',{event:'*',schema:'public',table:'dress2_live_entries'},async()=>{await loadData();if(new URLSearchParams(location.search).get('mode')==='tv')renderTV();else if(session)inputView()}).on('postgres_changes',{event:'*',schema:'public',table:'production_lines'},async()=>{await loadData();if(new URLSearchParams(location.search).get('mode')==='tv')renderTV();else if(session)inputView()}).subscribe()}
+function subscribe(){if(channel)db.removeChannel(channel);channel=db.channel('dress2-live-tv').on('postgres_changes',{event:'*',schema:'public',table:'dress2_live_entries'},async()=>{await loadData();if(new URLSearchParams(location.search).get('mode')==='tv')renderTV();else if(session)inputView()}).on('postgres_changes',{event:'*',schema:'public',table:'production_lines'},async()=>{await loadData();if(new URLSearchParams(location.search).get('mode')==='tv')renderTV();else if(session)inputView()}).on('postgres_changes',{event:'*',schema:'public',table:'sewing_performance_daily'},async()=>{await window.sewingPerformance.load();if(new URLSearchParams(location.search).get('mode')==='tv')window.sewingPerformance.refreshTV();}).subscribe()}
 init();
 </script>
 </body></html><script async data-explicit-opt-in="true" data-deployment-id="dpl_AiACbXojXhUDyv9HY5BrdCxh5MjE" src="https://vercel.live/_next-live/feedback/feedback.js"></script><script async data-explicit-opt-in="true" data-deployment-id="dpl_2PeDRKvDVFFxQ2Vi6FqwSj8hqgGJ" src="https://vercel.live/_next-live/feedback/feedback.js"></script><script async data-explicit-opt-in="true" data-deployment-id="dpl_49YRK2Dn71ZNk9ifPsWnagHApPzv" src="https://vercel.live/_next-live/feedback/feedback.js"></script><script async data-explicit-opt-in="true" data-deployment-id="dpl_D5Bfimemyej83ePv4bcJBRbexZrb" src="https://vercel.live/_next-live/feedback/feedback.js"></script>
